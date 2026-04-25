@@ -67,7 +67,7 @@ app.post("/send-otp", checkApiKey, async (req, res) => {
   // Save OTP
   otpStore[phone] = { code: otp, expiresAt };
 
-  const message = "Your ChatterApp verification code is: " + otp + ". Expires in 10 minutes. Do not share this code.";
+  const message = "Your ChatterApp code is: " + otp + ". Do not share this with anyone.";
 
   try {
     await sendSMS(phone, message);
